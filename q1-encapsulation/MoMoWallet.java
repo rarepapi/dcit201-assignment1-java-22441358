@@ -3,7 +3,7 @@ public class MoMoWallet {
   
     private String ownerName;
         private final String phoneNumber;
-        
+
         private String pin;
         private double balance;
         private double withdrawnToday;
@@ -80,3 +80,81 @@ public class MoMoWallet {
 
             return true;
         }
+        
+      //Transfer method
+        public boolean transfer(MoMoWallet to, double amount, String pin) {
+
+
+            if (to == null || to == this) {
+                return false;
+            }
+
+
+            if (this.withdraw(amount, pin)) {
+                to.deposit(amount);
+                return true;
+            }
+
+
+            return false;
+        }
+
+
+        //changePin method
+        public boolean changePin(String oldPin, String newPin) {
+
+
+            if (!this.pin.equals(oldPin)) {
+                return false;
+            }
+
+
+            if (newPin == null || !newPin.matches("\\d{4}")) {
+                return false;
+            }
+
+
+            this.pin = newPin;
+
+
+            return true;
+        }
+        //Implement the getters
+        public String getOwnerName() {
+            return ownerName;
+        }
+
+
+        public String getPhoneNumber() {
+            return phoneNumber;
+        }
+
+
+        public double getBalance() {
+            return balance;
+        }
+
+
+        public int getTransactionCount() {
+            return transactionCount;
+        }
+
+
+        //getMaskedPhone implementation
+        public String getMaskedPhone() {
+            return phoneNumber.substring(0, 3)
+                    + "****"
+                    + phoneNumber.substring(7);
+        }
+
+
+        //
+        @Override
+        public String toString() {
+            return String.format("%s (%s): GHS %.2f",
+                    ownerName, getMaskedPhone(), balance);
+        }
+
+
+    }
+   
