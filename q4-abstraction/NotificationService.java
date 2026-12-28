@@ -1,4 +1,4 @@
-// Name: [Your name] | Student ID: [Your ID] | Question 4
+// Name: Samuel Adriel Papa Nii Tettey | Student ID: 22441358 | Question 4
 import java.util.ArrayList;
 import java.util.List;
 
